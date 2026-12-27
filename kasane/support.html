@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>KASANE — サポート / Support</title>
+<meta name="description" content="KASANE のよくある質問とお問い合わせ。FAQ and contact for KASANE, a task timer that stacks your day.">
+<!-- リンクを共有したときのプレビュー（og:image は絶対 URL でないと LINE や X が読まない） -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="KASANE">
+<meta property="og:title" content="KASANE — サポート / Support">
+<meta property="og:description" content="KASANE のよくある質問とお問い合わせ。FAQ and contact for KASANE.">
+<meta property="og:url" content="https://ichao130.github.io/kasane/support.html">
+<meta property="og:image" content="https://ichao130.github.io/kasane/icon.png">
+<meta property="og:image:width" content="512">
+<meta property="og:image:height" content="512">
+<meta property="og:image:alt" content="KASANE のアプリアイコン">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary">
+<link rel="apple-touch-icon" href="icon.png">
+<script>
+  document.documentElement.setAttribute("data-lang", /^ja\b/i.test(navigator.language || "") ? "ja" : "en");
+</script>
+<style>
+  :root { --bg:#faf6ee; --card:#fff; --text:#1b1c22; --sub:#5f6370; --accent:#4a5fb0; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#101116; --card:#1c1e26; --text:#f2f3f7; --sub:#a3a7b3; --accent:#a9b8ea; } }
+  html[data-lang="en"] .ja, html:not([data-lang="en"]) .en { display:none !important; }
+  body { margin:0; background:var(--bg); color:var(--text); line-height:1.7;
+    font-family:-apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Segoe UI", Roboto, sans-serif; }
+  main { max-width:680px; margin:0 auto; padding:max(28px, env(safe-area-inset-top)) 20px 40px; }
+  h1 { font-size:26px; margin-top:0; }
+  details { background:var(--card); border-radius:16px; padding:16px 18px; margin:12px 0; }
+  summary { font-weight:700; cursor:pointer; }
+  details p, details ul { margin:10px 0 0; }
+  details ul { padding-left:1.2em; }
+  a { color:var(--accent); }
+  .note { color:var(--sub); font-size:14px; }
+  .contact { margin-top:28px; background:var(--card); border-radius:16px; padding:18px; }
+  .contact p { margin:8px 0 0; }
+  nav { margin-bottom:16px; font-size:15px; }
+</style>
+</head>
+<body>
+<main>
+  <nav><a href="./">KASANE</a></nav>
+
+  <section class="ja" lang="ja">
+    <h1>サポート</h1>
+
+    <details open>
+      <summary>通知が届かない</summary>
+      <ul>
+        <li>iOS の「設定」で、KASANE の「通知」が許可されているか確かめてください。アプリの「設定」にも「通知の許可」の状態が出ます。</li>
+        <li>開始前の通知は、最初は「なし」になっています。アプリの「設定 &gt; 開始前の通知」で、何分前に知らせるか（1〜30分前）を選んでください。</li>
+        <li>集中モードなど iOS の設定によっては、通知が表示されないことがあります。</li>
+        <li>一時停止中のタスクがある間は、開始前の通知は「開始時刻を指定」したタスクにだけ出ます。</li>
+      </ul>
+    </details>
+
+    <details>
+      <summary>アラームが鳴らない</summary>
+      <ul>
+        <li>アプリの「設定 &gt; 目標時間に達したとき」で「アラーム」を選んでください。「通知」は1回だけのお知らせ、「アラーム」は止めるまで鳴り続けます。</li>
+        <li>止めるまで鳴るアラームは iOS 26 以降で使えます。iOS の「設定」で KASANE のアラームを許可してください。許可するまでは、アプリを開いている間だけアプリの中で鳴らします。</li>
+        <li>iOS 26 より前では、アプリを開いている間だけ止めるまで鳴らし、閉じている間は通知で知らせます。</li>
+      </ul>
+    </details>
+
+    <details>
+      <summary>予定の時刻が自動で変わる</summary>
+      <ul>
+        <li>タスクが早く終わったり長引いたりすると、残りの予定は実際の進み具合に合わせて自動で組み直されます。</li>
+        <li>決まった時刻に始めたいタスクは、タスクの編集で「開始時刻を指定」してください。</li>
+        <li>予定より遅れているときは、「遅延」ボタンで残りの予定を5〜30分まとめて後ろへずらせます。</li>
+      </ul>
+    </details>
+
+    <details>
+      <summary>時刻になっても自動で始まらない</summary>
+      <ul>
+        <li>アプリの「設定 &gt; 時刻になったら自動で開始」をオンにしてください。</li>
+        <li>自動で始まるのは、今日の予定で次に始めるタスクです。前のタスクが実行中・一時停止中の間は始まりません。</li>
+        <li>アプリを閉じている間に開始時刻を過ぎた場合は、次に開いたときに、予定の時刻から始めていたものとして記録します。</li>
+      </ul>
+    </details>
+
+    <details>
+      <summary>始めたタスクを編集できない</summary>
+      <p>開始済みまたはスキップ済みのタスクは、目標時間や記録を編集できません。もう一度行う場合は、タスクを複製して新しいタスクを作ってください。</p>
+    </details>
+
+    <details>
+      <summary>同じ流れの1日をくり返し使いたい</summary>
+      <p>予定を「テンプレートとして保存」しておくと、別の日に「テンプレートから作成」でまとめて追加できます。</p>
+    </details>
+
+    <details>
+      <summary>データの保存と引き継ぎ</summary>
+      <ul>
+        <li>予定・実績・設定は、お使いの iPhone の中にだけ保存します。アカウントの登録や、外部への送信はありません。</li>
+        <li>端末どうしの同期（iCloud）には対応していません。</li>
+        <li>アプリを削除すると、保存したデータも削除されます。</li>
+      </ul>
+    </details>
+
+    <div class="contact">
+      <strong>お問い合わせ</strong>
+      <p>不具合のご報告やご要望は、<a href="https://github.com/ichao130/ichao130.github.io/issues">GitHub の Issues</a> からお願いします。</p>
+    </div>
+  </section>
+
+  <section class="en" lang="en">
+    <h1>Support</h1>
+    <p class="note">The app's interface is in Japanese. The Japanese labels are shown below with an English translation.</p>
+
+    <details open>
+      <summary>Notifications don't arrive</summary>
+      <ul>
+        <li>In iOS Settings, make sure Notifications are allowed for KASANE. The app's settings screen (設定) also shows the permission status under 通知の許可.</li>
+        <li>The notification before a task starts is off at first. Choose how early to be notified (1 to 30 minutes) in the app under 設定 &gt; 開始前の通知 (Notify before start).</li>
+        <li>Focus and other iOS settings may keep notifications from appearing.</li>
+        <li>While a task is paused, the notification before start is sent only for tasks with a fixed start time (開始時刻を指定).</li>
+      </ul>
+    </details>
+
+    <details>
+      <summary>The alarm doesn't ring</summary>
+      <ul>
+        <li>In the app, open 設定 &gt; 目標時間に達したとき (When the target time is reached) and choose アラーム (Alarm). 通知 (Notification) alerts you once; アラーム rings until you stop it.</li>
+        <li>The alarm that rings until stopped requires iOS 26 or later. Allow alarms for KASANE in iOS Settings. Until you do, the alarm rings only inside the app while it is open.</li>
+        <li>On earlier iOS versions, the alarm rings until stopped only while the app is open, and a notification is sent while it is closed.</li>
+      </ul>
+    </details>
+
+    <details>
+      <summary>Planned times change on their own</summary>
+      <ul>
+        <li>When a task ends early or runs long, the rest of the plan is rearranged to follow your actual progress.</li>
+        <li>To start a task at a set time, edit the task and set 開始時刻を指定 (Fixed start time).</li>
+        <li>If you are behind schedule, the 遅延 (Delay) button pushes the rest of the plan back by 5 to 30 minutes.</li>
+      </ul>
+    </details>
+
+    <details>
+      <summary>A task doesn't start automatically at its time</summary>
+      <ul>
+        <li>Turn on 設定 &gt; 時刻になったら自動で開始 (Start automatically at the scheduled time).</li>
+        <li>Only the next task in today's plan starts automatically. It does not start while the previous task is running or paused.</li>
+        <li>If the start time passes while the app is closed, the task is recorded as started at its planned time the next time you open the app.</li>
+      </ul>
+    </details>
+
+    <details>
+      <summary>I can't edit a task I've started</summary>
+      <p>You can't edit the target time or the record of a task that has been started or skipped. To do it again, duplicate the task to make a new one.</p>
+    </details>
+
+    <details>
+      <summary>Reusing the same daily routine</summary>
+      <p>Save a plan with テンプレートとして保存 (Save as template), then add it to another day with テンプレートから作成 (Create from template).</p>
+    </details>
+
+    <details>
+      <summary>Where data is stored</summary>
+      <ul>
+        <li>Plans, records, and settings are stored only on your iPhone. There is no account, and nothing is sent anywhere.</li>
+        <li>Syncing between devices (iCloud) is not supported.</li>
+        <li>Deleting the app deletes its data.</li>
+      </ul>
+    </details>
+
+    <div class="contact">
+      <strong>Contact</strong>
+      <p>Please report problems or send requests through <a href="https://github.com/ichao130/ichao130.github.io/issues">GitHub Issues</a>.</p>
+    </div>
+  </section>
+</main>
+</body>
+</html>

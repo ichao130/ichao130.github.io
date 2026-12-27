@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>KASANE — 時間を積み上げて、1日を組み立てる</title>
+<meta name="description" content="タスクに「かける時間」を決めて積み上げ、1日の予定を組み立てるタイマーアプリ。A task timer that stacks your time into a day plan.">
+<!-- リンクを共有したときのプレビュー（og:image は絶対 URL でないと LINE や X が読まない） -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="KASANE">
+<meta property="og:title" content="KASANE — 時間を積み上げて、1日を組み立てる">
+<meta property="og:description" content="タスクに「かける時間」を決めて積み上げ、1日の予定を組み立てるタイマーアプリ。A task timer that stacks your time into a day plan.">
+<meta property="og:url" content="https://ichao130.github.io/kasane/">
+<meta property="og:image" content="https://ichao130.github.io/kasane/icon.png">
+<meta property="og:image:width" content="512">
+<meta property="og:image:height" content="512">
+<meta property="og:image:alt" content="KASANE のアプリアイコン">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary">
+<link rel="apple-touch-icon" href="icon.png">
+<script>
+  // App Store の ID（公開前は空）。空のあいだは App Store へのリンクを出さない
+  var APP_STORE_ID = "";
+  document.documentElement.setAttribute("data-lang", /^ja\b/i.test(navigator.language || "") ? "ja" : "en");
+</script>
+<style>
+  :root { --bg:#faf6ee; --card:#fff; --text:#1b1c22; --sub:#5f6370; --accent:#4a5fb0; --accent-text:#fff; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#101116; --card:#1c1e26; --text:#f2f3f7; --sub:#a3a7b3; --accent:#a9b8ea; --accent-text:#101116; }
+  }
+  html[data-lang="en"] .ja, html:not([data-lang="en"]) .en { display: none !important; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); line-height:1.6;
+    font-family:-apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Segoe UI", Roboto, sans-serif; }
+  main { max-width:640px; margin:0 auto; padding:max(32px, env(safe-area-inset-top)) 20px 40px; }
+  .hero { text-align:center; }
+  .icon { width:112px; height:112px; border-radius:25px; box-shadow:0 8px 24px rgba(0,0,0,.12); }
+  .name { margin:14px 0 0; font-weight:700; letter-spacing:.08em; color:var(--sub); }
+  h1 { font-size:clamp(28px, 7vw, 40px); margin:8px 0; line-height:1.25; }
+  .lead { color:var(--sub); font-size:18px; }
+  .button { display:inline-block; margin-top:20px; padding:16px 28px; border-radius:18px; background:var(--accent);
+    color:var(--accent-text); font-weight:700; font-size:18px; text-decoration:none; }
+  .steps { display:grid; gap:14px; margin-top:32px; padding:0; list-style:none; }
+  .steps li { background:var(--card); border-radius:20px; padding:20px; box-shadow:0 8px 24px rgba(0,0,0,.05); }
+  .steps b { display:block; color:var(--accent); font-size:14px; }
+  .steps h2 { margin:4px 0; font-size:21px; }
+  .steps p { margin:0; color:var(--sub); }
+  .points { margin-top:28px; padding-left:1.2em; }
+  .points li { margin:6px 0; }
+  footer { margin-top:36px; text-align:center; color:var(--sub); font-size:14px; }
+  footer a { color:var(--sub); }
+  .hidden { display:none; }
+</style>
+</head>
+<body>
+<main>
+  <section class="hero">
+    <img class="icon" src="icon.png" width="112" height="112" alt="">
+    <p class="name">KASANE</p>
+    <h1><span class="ja">時間を積み上げて、<br>1日を組み立てる</span><span class="en">Stack your time,<br>build your day</span></h1>
+    <p class="lead">
+      <span class="ja">やることと、かける時間を上から積み上げるだけ。開始と終了の時刻が自動で並び、いま何をする時間かがひと目でわかります。</span>
+      <span class="en">List what to do and how long each task should take. Start and end times line up on their own, so you always know what this hour is for.</span>
+    </p>
+    <a id="store" class="button hidden" href="#"><span class="ja">App Store で入手</span><span class="en">Download on the App Store</span></a>
+  </section>
+
+  <ol class="steps">
+    <li>
+      <b><span class="ja">ステップ 1</span><span class="en">Step 1</span></b>
+      <h2><span class="ja">積み上げる</span><span class="en">Stack</span></h2>
+      <p><span class="ja">タスクと目標時間を上から順に並べます。それぞれの開始・終了時刻が自動で決まります。</span><span class="en">Add tasks with a target time, top to bottom. Each one gets its start and end time automatically.</span></p>
+    </li>
+    <li>
+      <b><span class="ja">ステップ 2</span><span class="en">Step 2</span></b>
+      <h2><span class="ja">タイマーで実行する</span><span class="en">Run the timer</span></h2>
+      <p><span class="ja">開始を押して取りかかります。早く終わっても長引いても、残りの予定は進み具合に合わせて組み直されます。</span><span class="en">Tap start and get to work. Finish early or run long, and the rest of the plan rearranges itself around your progress.</span></p>
+    </li>
+    <li>
+      <b><span class="ja">ステップ 3</span><span class="en">Step 3</span></b>
+      <h2><span class="ja">振り返る</span><span class="en">Look back</span></h2>
+      <p><span class="ja">予定と実績の差、達成率、カテゴリ別の内訳を、日・週・月で確かめられます。</span><span class="en">Compare planned and actual time, completion rate, and time by category for a day, a week, or a month.</span></p>
+    </li>
+  </ol>
+
+  <ul class="points">
+    <li><span class="ja">開始前の通知と、止めるまで鳴るアラーム</span><span class="en">A heads-up before each task, and an alarm that rings until you stop it</span></li>
+    <li><span class="ja">時刻になったらタイマーを自動で開始</span><span class="en">Timers that can start automatically at the scheduled time</span></li>
+    <li><span class="ja">よく使う1日の流れをテンプレートに保存</span><span class="en">Templates for the days you repeat</span></li>
+    <li><span class="ja">アカウント登録は不要</span><span class="en">No accounts, no sign-up</span></li>
+    <li><span class="ja">通信もデータの収集も一切なし</span><span class="en">No network access, no data collection</span></li>
+  </ul>
+
+  <footer>
+    <a href="./privacy.html"><span class="ja">プライバシーポリシー</span><span class="en">Privacy Policy</span></a> ·
+    <a href="./support.html"><span class="ja">サポート</span><span class="en">Support</span></a>
+  </footer>
+</main>
+<script>
+  if (APP_STORE_ID) {
+    var store = document.getElementById("store");
+    store.href = "https://apps.apple.com/app/id" + encodeURIComponent(APP_STORE_ID);
+    store.classList.remove("hidden");
+  }
+</script>
+</body>
+</html>
